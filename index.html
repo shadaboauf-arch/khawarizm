@@ -58,11 +58,11 @@
       </ul>
 
       <a href="#contact" class="btn btn-primary nav-cta">اتصل بنا</a>
-      <button class="mobile-toggle" id="mobile-toggle">☰</button>
+      <button class="mobile-toggle" id="mobile-toggle" aria-label="القائمة">☰</button>
     </div>
   </nav>
 
-  <!-- Hero Section -->
+  <!-- Hero Section (Text Right, Image Left) -->
   <header class="hero">
     <div class="container split-grid">
       <div>
@@ -80,12 +80,9 @@
     </div>
   </header>
 
-  <!-- Digital Behavior Section -->
+  <!-- Digital Behavior Section (Text Right, Image Left — matches video) -->
   <section id="digital-behavior" class="section">
     <div class="container split-grid">
-      <div>
-        <img src="images/digital-behavior-phone.jpg" alt="السلوك الرقمي" class="featured-img">
-      </div>
       <div>
         <span class="section-tag">السلوك الرقمي</span>
         <h2 class="section-title">بناء عادات رقمية صحية ومستدامة.</h2>
@@ -101,10 +98,13 @@
           </div>
         </div>
       </div>
+      <div>
+        <img src="images/digital-behavior-phone.jpg" alt="السلوك الرقمي" class="featured-img">
+      </div>
     </div>
   </section>
 
-  <!-- Latest News Grid -->
+  <!-- Latest News Grid (4 columns on desktop) -->
   <section id="news" class="section" style="background: #f8fafc;">
     <div class="container">
       <span class="section-tag">أبرز المواضيع</span>
@@ -113,28 +113,47 @@
     </div>
   </section>
 
-  <!-- AI and Society Section -->
+  <!-- AI and Society Section (Image Right, Text Left — matches video) -->
   <section id="ai-society" class="section section-sky">
     <div class="container split-grid">
       <div>
-        <span class="section-tag">التحولات الرقمية</span>
+        <img src="images/ai-services.jpg" alt="الذكاء الاصطناعي والمجتمع" class="featured-img">
+      </div>
+      <div>
+        <span class="section-tag">الذكاء الاصطناعي والمجتمع</span>
         <h2 class="section-title">تأثير متسارع في حياتنا اليومية.</h2>
-        <p class="section-desc">يقدم هذا القسم أبحاثًا وتقارير معمقة حول كيفية دمج الذكاء الاصطناعي في نسيج المجتمع اليومي، وتأثيراته المستقبلية.</p>
+        <p class="section-desc">يقدم هذا القسم أبحاثًا وتقارير معمقة حول كيفية دمج الذكاء الاصطناعي في نسيج المجتمع اليومي، وتأثيراته المستقبلية على سوق العمل والخدمات.</p>
+        <div class="mini-cards" style="margin-bottom: 20px;">
+          <div class="mini-card">
+            <h4>تحولات تقنية</h4>
+            <p>متابعة يومية للتطورات التي تعيد تشكيل حياتنا.</p>
+          </div>
+          <div class="mini-card">
+            <h4>الأثر المجتمعي</h4>
+            <p>رصد تفاعل المجتمع مع التقنيات الحديثة.</p>
+          </div>
+        </div>
         <div class="btn-group">
           <a href="article.html?id=digital-transformations-report" class="btn btn-primary">اقرأ تقرير التحولات الرقمية</a>
         </div>
       </div>
-      <div>
-        <img src="images/ai-services.jpg" alt="الذكاء الاصطناعي والمجتمع" class="featured-img">
-      </div>
     </div>
   </section>
 
-  <!-- Contact Section -->
+  <!-- Contact Section (Text Right, Form Left — matches video) -->
   <section id="contact" class="section">
     <div class="container split-grid">
+      <div>
+        <span class="section-tag">اتصل بنا</span>
+        <h2 class="section-title">تواصل معنا اليوم.</h2>
+        <p class="section-desc">يسعدنا تواصلك معنا لتكون جزءًا من مبادراتنا ومجتمعنا المعرفي. اترك رسالتك وسيتواصل معك فريق التحرير قريبًا.</p>
+        <div class="contact-badges">
+          <span class="contact-badge">⚡ رد فعال خلال يوم</span>
+          <span class="contact-badge">🤝 مجتمع داعم</span>
+        </div>
+      </div>
       <div class="contact-form-box">
-        <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+        <form id="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
           <div class="form-row">
             <div class="form-group">
               <label>الاسم</label>
@@ -150,12 +169,8 @@
             <textarea name="message" placeholder="كيف يمكننا التعاون؟" required></textarea>
           </div>
           <button type="submit" class="btn btn-primary" style="width: 100%;">إرسال الرسالة</button>
+          <div id="form-status" class="form-status"></div>
         </form>
-      </div>
-      <div>
-        <span class="section-tag">اتصل بنا</span>
-        <h2 class="section-title">تواصل معنا اليوم.</h2>
-        <p class="section-desc">يسعدنا تواصلك معنا لتكون جزءًا من مبادراتنا ومجتمعنا المعرفي.</p>
       </div>
     </div>
   </section>
