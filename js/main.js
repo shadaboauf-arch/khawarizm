@@ -15,16 +15,16 @@ if (articlesGrid && typeof articlesData !== 'undefined') {
     <article class="article-card">
       <img src="${article.image}" alt="${article.title}">
       <div class="article-card-body">
-        <span class="section-tag">${article.category}</span>
+        <span class="section-tag">${article.badge}</span>
         <h3>${article.title}</h3>
         <p>${article.excerpt}</p>
-        <a href="article.html?id=${article.id}" class="read-more">اقرأ المزيد ←</a>
+        <a href="article.html?id=${article.id}" class="blue-link">اقرأ المزيد ←</a>
       </div>
     </article>
   `).join('');
 }
 
-// Render Full Article Page on article.html
+// Render Article or Report on article.html
 const articleContainer = document.getElementById('article-detail');
 if (articleContainer && typeof articlesData !== 'undefined') {
   const params = new URLSearchParams(window.location.search);
@@ -35,14 +35,19 @@ if (articleContainer && typeof articlesData !== 'undefined') {
 
   const blocksHtml = (article.blocks || []).map(block => {
     if (block.type === 'p') return `<p>${block.text}</p>`;
+    if (block.type === 'html') return block.html;
     if (block.type === 'h3') return `<h3>${block.text}</h3>`;
     if (block.type === 'ul') {
       return `<ul>${block.items.map(item => `<li>${item}</li>`).join('')}</ul>`;
     }
     if (block.type === 'img') {
+      const imgTag = `<img src="${block.src}" alt="${block.caption || ''}">`;
+      const content = block.linkUrl
+        ? `<a href="${block.linkUrl}" target="_blank" rel="noopener">${imgTag}</a>`
+        : imgTag;
       return `
         <figure class="inline-figure">
-          <img src="${block.src}" alt="${block.caption || ''}">
+          ${content}
           ${block.caption ? `<figcaption>${block.caption}</figcaption>` : ''}
         </figure>
       `;
@@ -50,40 +55,86 @@ if (articleContainer && typeof articlesData !== 'undefined') {
     return '';
   }).join('');
 
-  const linksHtml = article.links && article.links.length ? `
-    <div class="source-links-box">
-      ${article.links.map(l => `
-        <a href="${l.url}" target="_blank" rel="noopener" class="btn btn-outline">${l.label} ↗</a>
-      `).join('')}
-    </div>
-  ` : '';
-
   const pdfHtml = article.pdfFile ? `
     <div class="pdf-box">
-      <strong>ملف التغطية الإخبارية الكامل (PDF):</strong>
+      <strong>ملف التغطية الإخبارية (PDF):</strong>
       <div style="margin-top: 10px;">
         <a href="${article.pdfFile}" target="_blank" class="btn btn-primary">فتح / تحميل ملف التغطية PDF ↗</a>
       </div>
-      <iframe src="${article.pdfFile}" class="pdf-frame" title="ملف PDF"></iframe>
+      <iframe src="${article.pdfFile}" class="pdf-frame" title="ملف التغطية"></iframe>
     </div>
   ` : '';
 
-  articleContainer.innerHTML = `
-    <a href="index.html#news" class="breadcrumb">→ العودة إلى الرئيسية</a>
-    <div class="article-header">
-      <span class="section-tag">${article.category}</span>
-      <h1>${article.title}</h1>
-    </div>
-    <img src="${article.image}" alt="${article.title}" class="article-hero-img">
-    <div class="meta-box">
-      <div><strong>التاريخ:</strong> ${article.date}</div>
-      <div><strong>المصدر:</strong> ${article.source}</div>
-      <div><strong>الإعداد والتحرير:</strong> ${article.author}</div>
-    </div>
-    <div class="article-body">
-      ${blocksHtml}
-      ${pdfHtml}
-      ${linksHtml}
-    </div>
-  `;
+  const bottomSource = article.bottomSourceHtml
+    ? `<div class="bottom-source">${article.bottomSourceHtml}</div>`
+    : '';
+
+  if (article.layout === 'report') {
+    // EXACT LAYOUT OF RIYADH SEASON VIDEO
+    articleContainer.innerHTML = `
+      <div class="breadcrumb-nav">
+        <a href="index.html" class="blue-link" style="text-decoration:none !important;">الرئيسية</a>
+        <span>‹</span>
+        <span>${article.breadcrumb}</span>
+      </div>
+      <span class="badge-pill">${article.badge}</span>
+      <h1 class="article-main-title">${article.title}</h1>
+
+      <div class="header-meta-list">
+        <div>📅 ${article.date}</div>
+        ${article.location ? `<div>📍 ${article.location}</div>` : ''}
+        <div>👥 ${article.authorHtml}</div>
+        <div>🔗 المصدر: ${article.sourceHtml}</div>
+      </div>
+
+      <div class="article-white-card">
+        <div class="callout-box">
+          <h2>${article.calloutTitle}</h2>
+          <p>${article.calloutSubtitle}</p>
+          <div class="callout-label">${article.calloutTag}</div>
+        </div>
+
+        <div class="article-body">
+          ${blocksHtml}
+          ${bottomSource}
+        </div>
+      </div>
+
+      <div class="bottom-nav-actions">
+        <a href="index.html#news" class="btn btn-outline">→ أبواب المجلة</a>
+        <a href="index.html" class="btn btn-outline">العودة للرئيسية 🏠</a>
+      </div>
+    `;
+  } else {
+    // EXACT LAYOUT OF SDAIA / NEWS SCREENSHOTS
+    articleContainer.innerHTML = `
+      <div class="breadcrumb-nav">
+        <a href="index.html" class="blue-link" style="text-decoration:none !important;">الرئيسية</a>
+        <span>‹</span>
+        <span>${article.breadcrumb}</span>
+      </div>
+      <span class="badge-pill">${article.badge}</span>
+      <h1 class="article-main-title">${article.title}</h1>
+      <img src="${article.image}" alt="${article.title}" class="article-hero-img">
+
+      <div class="article-white-card">
+        <div class="card-meta-pill">
+          <div>📅 ${article.date}</div>
+          <div>📰 المصدر: ${article.sourceHtml}</div>
+          <div>🖊️ ${article.authorHtml}</div>
+        </div>
+
+        <div class="article-body">
+          ${blocksHtml}
+          ${pdfHtml}
+          ${bottomSource}
+        </div>
+      </div>
+
+      <div class="bottom-nav-actions">
+        <a href="index.html#news" class="btn btn-outline">→ أبواب المجلة</a>
+        <a href="index.html" class="btn btn-outline">العودة للرئيسية 🏠</a>
+      </div>
+    `;
+  }
 }
