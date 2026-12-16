@@ -8,7 +8,7 @@ if (mobileBtn && navLinks) {
   });
 }
 
-// Render Articles on Homepage
+// Render Cards on Homepage
 const articlesGrid = document.getElementById('articles-grid');
 if (articlesGrid && typeof articlesData !== 'undefined') {
   articlesGrid.innerHTML = articlesData.map(article => `
@@ -24,7 +24,7 @@ if (articlesGrid && typeof articlesData !== 'undefined') {
   `).join('');
 }
 
-// Load Single Article on article.html
+// Render Full Article Page on article.html
 const articleContainer = document.getElementById('article-detail');
 if (articleContainer && typeof articlesData !== 'undefined') {
   const params = new URLSearchParams(window.location.search);
@@ -32,6 +32,41 @@ if (articleContainer && typeof articlesData !== 'undefined') {
   const article = articlesData.find(a => a.id === articleId) || articlesData[0];
 
   document.title = `${article.title} | مجلة خوارزم`;
+
+  const blocksHtml = (article.blocks || []).map(block => {
+    if (block.type === 'p') return `<p>${block.text}</p>`;
+    if (block.type === 'h3') return `<h3>${block.text}</h3>`;
+    if (block.type === 'ul') {
+      return `<ul>${block.items.map(item => `<li>${item}</li>`).join('')}</ul>`;
+    }
+    if (block.type === 'img') {
+      return `
+        <figure class="inline-figure">
+          <img src="${block.src}" alt="${block.caption || ''}">
+          ${block.caption ? `<figcaption>${block.caption}</figcaption>` : ''}
+        </figure>
+      `;
+    }
+    return '';
+  }).join('');
+
+  const linksHtml = article.links && article.links.length ? `
+    <div class="source-links-box">
+      ${article.links.map(l => `
+        <a href="${l.url}" target="_blank" rel="noopener" class="btn btn-outline">${l.label} ↗</a>
+      `).join('')}
+    </div>
+  ` : '';
+
+  const pdfHtml = article.pdfFile ? `
+    <div class="pdf-box">
+      <strong>ملف التغطية الإخبارية الكامل (PDF):</strong>
+      <div style="margin-top: 10px;">
+        <a href="${article.pdfFile}" target="_blank" class="btn btn-primary">فتح / تحميل ملف التغطية PDF ↗</a>
+      </div>
+      <iframe src="${article.pdfFile}" class="pdf-frame" title="ملف PDF"></iframe>
+    </div>
+  ` : '';
 
   articleContainer.innerHTML = `
     <a href="index.html#news" class="breadcrumb">→ العودة إلى الرئيسية</a>
@@ -43,10 +78,12 @@ if (articleContainer && typeof articlesData !== 'undefined') {
     <div class="meta-box">
       <div><strong>التاريخ:</strong> ${article.date}</div>
       <div><strong>المصدر:</strong> ${article.source}</div>
-      <div><strong>إعداد وصياغة:</strong> ${article.author}</div>
+      <div><strong>الإعداد والتحرير:</strong> ${article.author}</div>
     </div>
     <div class="article-body">
-      ${article.content.map(p => `<p>${p}</p>`).join('')}
+      ${blocksHtml}
+      ${pdfHtml}
+      ${linksHtml}
     </div>
   `;
 }
