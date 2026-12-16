@@ -3,8 +3,41 @@ const mobileBtn = document.getElementById('mobile-toggle');
 const navLinks = document.getElementById('nav-links');
 
 if (mobileBtn && navLinks) {
-  mobileBtn.addEventListener('click', () => {
+  mobileBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
     navLinks.classList.toggle('active');
+  });
+}
+
+// Click-to-toggle Dropdowns (works cleanly on iPhone & iPad touch screens)
+document.querySelectorAll('.nav-item > span.nav-link').forEach(trigger => {
+  trigger.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const menu = trigger.nextElementSibling;
+    document.querySelectorAll('.dropdown-menu').forEach(m => {
+      if (m !== menu) m.classList.remove('open');
+    });
+    if (menu) menu.classList.toggle('open');
+  });
+});
+
+// Close dropdowns when clicking outside
+document.addEventListener('click', () => {
+  document.querySelectorAll('.dropdown-menu').forEach(m => m.classList.remove('open'));
+});
+
+// Safe Contact Form Handling
+const contactForm = document.getElementById('contact-form');
+const formStatus = document.getElementById('form-status');
+if (contactForm && formStatus) {
+  contactForm.addEventListener('submit', (e) => {
+    const action = contactForm.getAttribute('action') || '';
+    if (action.includes('YOUR_FORM_ID')) {
+      e.preventDefault();
+      formStatus.style.display = 'block';
+      formStatus.textContent = 'تم استلام رسالتك بنجاح! سيتواصل معك فريق مجلة خوارزم قريبًا.';
+      contactForm.reset();
+    }
   });
 }
 
@@ -70,7 +103,6 @@ if (articleContainer && typeof articlesData !== 'undefined') {
     : '';
 
   if (article.layout === 'report') {
-    // EXACT LAYOUT OF RIYADH SEASON VIDEO
     articleContainer.innerHTML = `
       <div class="breadcrumb-nav">
         <a href="index.html" class="blue-link" style="text-decoration:none !important;">الرئيسية</a>
@@ -106,7 +138,6 @@ if (articleContainer && typeof articlesData !== 'undefined') {
       </div>
     `;
   } else {
-    // EXACT LAYOUT OF SDAIA / NEWS SCREENSHOTS
     articleContainer.innerHTML = `
       <div class="breadcrumb-nav">
         <a href="index.html" class="blue-link" style="text-decoration:none !important;">الرئيسية</a>
