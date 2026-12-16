@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مجلة خوارزم | وراء كل خوارزمية تفاعلية</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container nav-content">
+      <a href="index.html" class="logo">
+        <span class="logo-badge">خوارزم</span>
+      </a>
+
+      <ul class="nav-links" id="nav-links">
+        <li class="nav-item"><a href="index.html" class="nav-link">رئيسي</a></li>
+        <li class="nav-item">
+          <span class="nav-link">الذكاء الاصطناعي ▾</span>
+          <ul class="dropdown-menu">
+            <li><a href="article.html?id=sdaia-ai-bias">الذكاء الاصطناعي والمجتمع</a></li>
+            <li><a href="#news">الأخبار</a></li>
+          </ul>
+        </li>
+        <li class="nav-item">
+          <span class="nav-link">السلوك الرقمي ▾</span>
+          <ul class="dropdown-menu">
+            <li><a href="#digital-behavior">السلوك الرقمي</a></li>
+            <li><a href="article.html?id=ai-daily-life-saudi">استخدام الذكاء الاصطناعي</a></li>
+          </ul>
+        </li>
+        <li class="nav-item">
+          <span class="nav-link">العلاقات والتواصل ▾</span>
+          <ul class="dropdown-menu">
+            <li><a href="article.html?id=media-digital-awareness">الوعي الرقمي</a></li>
+          </ul>
+        </li>
+        <li class="nav-item"><a href="article.html?id=riyadh-season-report" class="nav-link">تقرير موسم الرياض</a></li>
+      </ul>
+
+      <a href="#contact" class="btn btn-primary nav-cta">اتصل بنا</a>
+      <button class="mobile-toggle" id="mobile-toggle">☰</button>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero">
+    <div class="container split-grid">
+      <div>
+        <span class="section-tag">مجلة خوارزم</span>
+        <h1>وراء كل خوارزمية تفاعلية.</h1>
+        <p>اكتشف كيف تسير البيانات الدقيقة على ما نشاهده ونشاركه ونتفاعل معه يوميًا. مجلة متخصصة في استكشاف تأثير الذكاء الاصطناعي على الأفراد والمجتمع.</p>
+        <div class="btn-group">
+          <a href="#news" class="btn btn-primary">تصفح أحدث الأخبار</a>
+          <a href="#ai-society" class="btn btn-outline">الذكاء الاصطناعي والمجتمع</a>
+        </div>
+      </div>
+      <div>
+        <img src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=1000&q=80" alt="الذكاء الاصطناعي" class="featured-img">
+      </div>
+    </div>
+  </header>
+
+  <!-- Digital Behavior Section -->
+  <section id="digital-behavior" class="section">
+    <div class="container split-grid">
+      <div>
+        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1000&q=80" alt="السلوك الرقمي" class="featured-img">
+      </div>
+      <div>
+        <span class="section-tag">السلوك الرقمي</span>
+        <h2 class="section-title">بناء عادات رقمية صحية ومستدامة.</h2>
+        <p class="section-desc">في عالم تتحكم به الخوارزميات، نوفر لك أدلة شاملة للتعامل مع المنصات الرقمية بوعي، وفهم تأثير التفاعلات على الصحة النفسية.</p>
+        <div class="mini-cards">
+          <div class="mini-card">
+            <h4>حماية الخصوصية</h4>
+            <p>فهم كيف تؤثر بياناتنا على حياتنا الرقمية.</p>
+          </div>
+          <div class="mini-card">
+            <h4>التوازن الرقمي</h4>
+            <p>خطوات عملية للتحكم في استهلاك المحتوى اليومي.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Latest News Grid -->
+  <section id="news" class="section" style="background: #f8fafc;">
+    <div class="container">
+      <span class="section-tag">أبرز المواضيع</span>
+      <h2 class="section-title">أحدث الأخبار والمقالات</h2>
+      <div class="articles-grid" id="articles-grid">
+        <!-- Populated automatically by js/main.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- AI and Society Section -->
+  <section id="ai-society" class="section section-sky">
+    <div class="container split-grid">
+      <div>
+        <span class="section-tag">الذكاء الاصطناعي والمجتمع</span>
+        <h2 class="section-title">تأثير متسارع في حياتنا اليومية.</h2>
+        <p class="section-desc">يقدم هذا القسم أبحاثًا وتقارير معمقة حول كيفية دمج الذكاء الاصطناعي في نسيج المجتمع اليومي، وتأثيراته المستقبلية على سوق العمل والخدمات.</p>
+        <div class="mini-cards">
+          <div class="mini-card">
+            <h4>تحولات تقنية</h4>
+            <p>متابعة يومية للتطورات التي تعيد تشكيل حياتنا.</p>
+          </div>
+          <div class="mini-card">
+            <h4>الأثر المجتمعي</h4>
+            <p>رصد تفاعل المجتمع مع التقنيات الحديثة.</p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1000&q=80" alt="الذكاء الاصطناعي والمجتمع" class="featured-img">
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="section">
+    <div class="container split-grid">
+      <div class="contact-form-box">
+        <!-- To make this form work on GitHub Pages, sign up for free at formspree.io and paste your URL in action="..." -->
+        <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+          <div class="form-row">
+            <div class="form-group">
+              <label>الاسم</label>
+              <input type="text" name="name" placeholder="اسمك الكامل" required />
+            </div>
+            <div class="form-group">
+              <label>البريد الإلكتروني</label>
+              <input type="email" name="email" placeholder="you@example.com" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>الرسالة</label>
+            <textarea name="message" placeholder="كيف يمكننا التعاون؟" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%;">إرسال الرسالة</button>
+        </form>
+      </div>
+      <div>
+        <span class="section-tag">اتصل بنا</span>
+        <h2 class="section-title">تواصل معنا اليوم.</h2>
+        <p class="section-desc">يسعدنا تواصلك معنا لتكون جزءًا من مبادراتنا ومجتمعنا المعرفي. اترك رسالتك وسيتواصل معك فريق التحرير قريبًا.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>مجلة خوارزم</h4>
+          <p>مجلة إعلامية متخصصة في استكشاف تأثير الذكاء الاصطناعي والخوارزميات على الأفراد والمجتمع.</p>
+        </div>
+        <div>
+          <h4>أقسام المجلة</h4>
+          <ul>
+            <li><a href="article.html?id=sdaia-ai-bias">الذكاء الاصطناعي والمجتمع</a></li>
+            <li><a href="#digital-behavior">السلوك الرقمي</a></li>
+            <li><a href="article.html?id=media-digital-awareness">العلاقات والتواصل</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>روابط سريعة</h4>
+          <ul>
+            <li><a href="article.html?id=riyadh-season-report">تقرير موسم الرياض</a></li>
+            <li><a href="#news">أحدث الأخبار</a></li>
+            <li><a href="#contact">اتصل بنا</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © 2026 مجلة خوارزم. جميع الحقوق محفوظة.
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
