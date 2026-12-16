@@ -3,28 +3,53 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>مقال | مجلة خوارزم</title>
+  <title>مجلة خوارزم</title>
   <link rel="stylesheet" href="css/style.css" />
 </head>
-<body>
+<body class="article-bg">
 
   <nav class="navbar">
     <div class="container nav-content">
       <a href="index.html" class="logo">
-        <span class="logo-badge">خوارزم</span>
+        <img src="images/logo.png" alt="شعار خوارزم" />
       </a>
-      <a href="index.html" class="btn btn-outline">العودة للرئيسية</a>
+
+      <ul class="nav-links" id="nav-links">
+        <li class="nav-item"><a href="index.html" class="nav-link">رئيسي</a></li>
+        <li class="nav-item">
+          <span class="nav-link">الذكاء الاصطناعي والمجتمع ▾</span>
+          <ul class="dropdown-menu">
+            <li><a href="article.html?id=sdaia-ai-bias">الأخبار</a></li>
+            <li><a href="article.html?id=jana-coverage">التغطية الإخبارية</a></li>
+            <li><a href="article.html?id=ai-ethics-report">التقرير</a></li>
+          </ul>
+        </li>
+        <li class="nav-item">
+          <span class="nav-link">السلوك الرقمي ▾</span>
+          <ul class="dropdown-menu">
+            <li><a href="article.html?id=ai-daily-life-saudi">الأخبار</a></li>
+            <li><a href="article.html?id=ryoof-coverage">التغطية الإخبارية</a></li>
+          </ul>
+        </li>
+        <li class="nav-item"><a href="article.html?id=media-digital-awareness" class="nav-link">العلاقات والتواصل</a></li>
+        <li class="nav-item"><a href="article.html?id=riyadh-season-report" class="nav-link">تقرير موسم الرياض</a></li>
+        <li class="nav-item">
+          <span class="nav-link">التحولات الرقمية ▾</span>
+          <ul class="dropdown-menu">
+            <li><a href="article.html?id=ai-smarter-humans-anxious">الأخبار</a></li>
+            <li><a href="article.html?id=digital-transformations-report">التقرير</a></li>
+          </ul>
+        </li>
+      </ul>
+
+      <button class="mobile-toggle" id="mobile-toggle">☰</button>
     </div>
   </nav>
 
-  <main class="container article-page" id="article-detail">
-    <!-- Loaded dynamically by js/main.js -->
-  </main>
+  <main class="article-container article-page" id="article-detail"></main>
 
   <footer class="footer">
-    <div class="container footer-bottom">
-      © 2026 مجلة خوارزم. جميع الحقوق محفوظة.
-    </div>
+    <div class="container footer-bottom">© 2026 مجلة خوارزم. جميع الحقوق محفوظة.</div>
   </footer>
 
   <script src="js/data.js"></script>
