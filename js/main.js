@@ -163,6 +163,7 @@ if (articleContainer && typeof articlesData !== 'undefined') {
         ${article.location ? `<div class="meta-row">${icons.mapPin} <span>${article.location}</span></div>` : ''}
         <div class="meta-row">${icons.users} <span>${article.authorHtml}</span></div>
         <div class="meta-row">${icons.link} <span>المصدر: ${article.sourceHtml}</span></div>
+        ${article.extraMetaHtml ? `<div class="meta-row">${icons.pen} <span>${article.extraMetaHtml}</span></div>` : ''}
       </div>
 
       <div class="article-white-card">
