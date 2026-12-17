@@ -64,6 +64,7 @@ const articlesData = [
     location: "الرياض، المملكة العربية السعودية",
     authorHtml: "الرياض – تقرير صحفي",
     sourceHtml: `<a href="https://new.express.adobe.com/webpage/F6Zb8IVGxODrN" target="_blank" rel="noopener" class="blue-link">تقرير</a>`,
+    extraMetaHtml: "إعداد الطالبة : ريوف حمدان ، جنا المطرفي",
     image: "images/robot-core.jpg",
     calloutTitle: "الذكاء الاصطناعي أمام سؤال الأخلاق.. الفلسفة تفتح آفاق الحوار في الرياض",
     calloutSubtitle: "الرياض – تقرير صحفي",
