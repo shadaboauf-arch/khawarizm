@@ -1,3 +1,16 @@
+// Clean SVG Icons Library (Zero Emojis)
+const icons = {
+  calendar: `<svg class="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>`,
+  newspaper: `<svg class="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>`,
+  pen: `<svg class="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>`,
+  mapPin: `<svg class="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>`,
+  users: `<svg class="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
+  link: `<svg class="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>`,
+  home: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>`,
+  arrowRight: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>`,
+  arrowLeft: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>`
+};
+
 // Mobile Navigation Toggle
 const mobileBtn = document.getElementById('mobile-toggle');
 const navLinks = document.getElementById('nav-links');
@@ -9,24 +22,27 @@ if (mobileBtn && navLinks) {
   });
 }
 
-// Click-to-toggle Dropdowns (works cleanly on iPhone & iPad touch screens)
-document.querySelectorAll('.nav-item > span.nav-link').forEach(trigger => {
+// Click-to-toggle Dropdowns (works smoothly on Desktop, iPad, and Mobile)
+document.querySelectorAll('.dropdown-trigger').forEach(trigger => {
   trigger.addEventListener('click', (e) => {
     e.stopPropagation();
-    const menu = trigger.nextElementSibling;
-    document.querySelectorAll('.dropdown-menu').forEach(m => {
-      if (m !== menu) m.classList.remove('open');
+    const parentItem = trigger.closest('.nav-item');
+    document.querySelectorAll('.nav-item.is-open').forEach(item => {
+      if (item !== parentItem) item.classList.remove('is-open');
     });
-    if (menu) menu.classList.toggle('open');
+    if (parentItem) parentItem.classList.toggle('is-open');
   });
 });
 
-// Close dropdowns when clicking outside
-document.addEventListener('click', () => {
-  document.querySelectorAll('.dropdown-menu').forEach(m => m.classList.remove('open'));
+// Close dropdowns & mobile menu when clicking outside
+document.addEventListener('click', (e) => {
+  if (!e.target.closest('.navbar')) {
+    document.querySelectorAll('.nav-item.is-open').forEach(item => item.classList.remove('is-open'));
+    if (navLinks) navLinks.classList.remove('active');
+  }
 });
 
-// Safe Contact Form Handling
+// Contact Form Safe Submit
 const contactForm = document.getElementById('contact-form');
 const formStatus = document.getElementById('form-status');
 if (contactForm && formStatus) {
@@ -51,7 +67,10 @@ if (articlesGrid && typeof articlesData !== 'undefined') {
         <span class="section-tag">${article.badge}</span>
         <h3>${article.title}</h3>
         <p>${article.excerpt}</p>
-        <a href="article.html?id=${article.id}" class="blue-link">اقرأ المزيد ←</a>
+        <a href="article.html?id=${article.id}" class="blue-link" style="display:inline-flex;align-items:center;gap:5px;text-decoration:none !important;">
+          <span>اقرأ المزيد</span>
+          ${icons.arrowLeft}
+        </a>
       </div>
     </article>
   `).join('');
@@ -92,7 +111,7 @@ if (articleContainer && typeof articlesData !== 'undefined') {
     <div class="pdf-box">
       <strong>ملف التغطية الإخبارية (PDF):</strong>
       <div style="margin-top: 10px;">
-        <a href="${article.pdfFile}" target="_blank" class="btn btn-primary">فتح / تحميل ملف التغطية PDF ↗</a>
+        <a href="${article.pdfFile}" target="_blank" class="btn btn-primary">فتح / تحميل ملف التغطية PDF</a>
       </div>
       <iframe src="${article.pdfFile}" class="pdf-frame" title="ملف التغطية"></iframe>
     </div>
@@ -101,6 +120,13 @@ if (articleContainer && typeof articlesData !== 'undefined') {
   const bottomSource = article.bottomSourceHtml
     ? `<div class="bottom-source">${article.bottomSourceHtml}</div>`
     : '';
+
+  const bottomNavHtml = `
+    <div class="bottom-nav-actions">
+      <a href="index.html#news" class="btn btn-outline">${icons.arrowRight} <span>أبواب المجلة</span></a>
+      <a href="index.html" class="btn btn-outline">${icons.home} <span>العودة للرئيسية</span></a>
+    </div>
+  `;
 
   if (article.layout === 'report') {
     articleContainer.innerHTML = `
@@ -113,10 +139,10 @@ if (articleContainer && typeof articlesData !== 'undefined') {
       <h1 class="article-main-title">${article.title}</h1>
 
       <div class="header-meta-list">
-        <div>📅 ${article.date}</div>
-        ${article.location ? `<div>📍 ${article.location}</div>` : ''}
-        <div>👥 ${article.authorHtml}</div>
-        <div>🔗 المصدر: ${article.sourceHtml}</div>
+        <div class="meta-row">${icons.calendar} <span>${article.date}</span></div>
+        ${article.location ? `<div class="meta-row">${icons.mapPin} <span>${article.location}</span></div>` : ''}
+        <div class="meta-row">${icons.users} <span>${article.authorHtml}</span></div>
+        <div class="meta-row">${icons.link} <span>المصدر: ${article.sourceHtml}</span></div>
       </div>
 
       <div class="article-white-card">
@@ -132,10 +158,7 @@ if (articleContainer && typeof articlesData !== 'undefined') {
         </div>
       </div>
 
-      <div class="bottom-nav-actions">
-        <a href="index.html#news" class="btn btn-outline">→ أبواب المجلة</a>
-        <a href="index.html" class="btn btn-outline">العودة للرئيسية 🏠</a>
-      </div>
+      ${bottomNavHtml}
     `;
   } else {
     articleContainer.innerHTML = `
@@ -150,9 +173,9 @@ if (articleContainer && typeof articlesData !== 'undefined') {
 
       <div class="article-white-card">
         <div class="card-meta-pill">
-          <div>📅 ${article.date}</div>
-          <div>📰 المصدر: ${article.sourceHtml}</div>
-          <div>🖊️ ${article.authorHtml}</div>
+          <div class="meta-row">${icons.calendar} <span>${article.date}</span></div>
+          <div class="meta-row">${icons.newspaper} <span>المصدر: ${article.sourceHtml}</span></div>
+          <div class="meta-row">${icons.pen} <span>${article.authorHtml}</span></div>
         </div>
 
         <div class="article-body">
@@ -162,10 +185,7 @@ if (articleContainer && typeof articlesData !== 'undefined') {
         </div>
       </div>
 
-      <div class="bottom-nav-actions">
-        <a href="index.html#news" class="btn btn-outline">→ أبواب المجلة</a>
-        <a href="index.html" class="btn btn-outline">العودة للرئيسية 🏠</a>
-      </div>
+      ${bottomNavHtml}
     `;
   }
 }
