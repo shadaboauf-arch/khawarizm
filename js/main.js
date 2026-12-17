@@ -1,4 +1,3 @@
-// Clean SVG Icons Library (Zero Emojis)
 const icons = {
   calendar: `<svg class="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>`,
   newspaper: `<svg class="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>`,
@@ -22,7 +21,7 @@ if (mobileBtn && navLinks) {
   });
 }
 
-// Click-to-toggle Dropdowns (works smoothly on Desktop, iPad, and Mobile)
+// Click-to-toggle Dropdowns
 document.querySelectorAll('.dropdown-trigger').forEach(trigger => {
   trigger.addEventListener('click', (e) => {
     e.stopPropagation();
@@ -34,7 +33,6 @@ document.querySelectorAll('.dropdown-trigger').forEach(trigger => {
   });
 });
 
-// Close dropdowns & mobile menu when clicking outside
 document.addEventListener('click', (e) => {
   if (!e.target.closest('.navbar')) {
     document.querySelectorAll('.nav-item.is-open').forEach(item => item.classList.remove('is-open'));
@@ -57,10 +55,15 @@ if (contactForm && formStatus) {
   });
 }
 
-// Render Cards on Homepage
+// Render 8 Cards in 4x2 Grid + 1 Wide Featured Banner (No orphan card!)
 const articlesGrid = document.getElementById('articles-grid');
+const featuredBanner = document.getElementById('featured-report-banner');
+
 if (articlesGrid && typeof articlesData !== 'undefined') {
-  articlesGrid.innerHTML = articlesData.map(article => `
+  const gridItems = articlesData.filter(a => !a.featuredBanner);
+  const bannerItem = articlesData.find(a => a.featuredBanner);
+
+  articlesGrid.innerHTML = gridItems.map(article => `
     <article class="article-card">
       <img src="${article.image}" alt="${article.title}">
       <div class="article-card-body">
@@ -74,6 +77,22 @@ if (articlesGrid && typeof articlesData !== 'undefined') {
       </div>
     </article>
   `).join('');
+
+  if (featuredBanner && bannerItem) {
+    featuredBanner.innerHTML = `
+      <div class="featured-banner-card">
+        <img src="${bannerItem.image}" alt="${bannerItem.title}">
+        <div class="featured-banner-body">
+          <span class="section-tag">${bannerItem.badge}</span>
+          <h3>${bannerItem.title}</h3>
+          <p>${bannerItem.excerpt}</p>
+          <div>
+            <a href="article.html?id=${bannerItem.id}" class="btn btn-primary">تصفح التقرير الكامل ${icons.arrowLeft}</a>
+          </div>
+        </div>
+      </div>
+    `;
+  }
 }
 
 // Render Article or Report on article.html
@@ -93,12 +112,13 @@ if (articleContainer && typeof articlesData !== 'undefined') {
       return `<ul>${block.items.map(item => `<li>${item}</li>`).join('')}</ul>`;
     }
     if (block.type === 'img') {
+      const sizeClass = block.size ? `img-size-${block.size}` : '';
       const imgTag = `<img src="${block.src}" alt="${block.caption || ''}">`;
       const content = block.linkUrl
         ? `<a href="${block.linkUrl}" target="_blank" rel="noopener">${imgTag}</a>`
         : imgTag;
       return `
-        <figure class="inline-figure">
+        <figure class="inline-figure ${sizeClass}">
           ${content}
           ${block.caption ? `<figcaption>${block.caption}</figcaption>` : ''}
         </figure>
