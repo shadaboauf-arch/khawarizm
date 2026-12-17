@@ -8,48 +8,118 @@
 </head>
 <body class="article-bg">
 
+  <!-- Unified Navbar -->
   <nav class="navbar">
     <div class="container nav-content">
       <a href="index.html" class="logo">
         <img src="images/logo.png" alt="شعار خوارزم" />
+        <span class="logo-text">خوارزم</span>
       </a>
 
       <ul class="nav-links" id="nav-links">
         <li class="nav-item"><a href="index.html" class="nav-link">رئيسي</a></li>
+
         <li class="nav-item">
-          <span class="nav-link">الذكاء الاصطناعي والمجتمع ▾</span>
+          <button type="button" class="nav-link dropdown-trigger">
+            <span>الذكاء الاصطناعي والمجتمع</span>
+            <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
           <ul class="dropdown-menu">
             <li><a href="article.html?id=sdaia-ai-bias">الأخبار</a></li>
             <li><a href="article.html?id=jana-coverage">التغطية الإخبارية</a></li>
             <li><a href="article.html?id=ai-ethics-report">التقرير</a></li>
           </ul>
         </li>
+
         <li class="nav-item">
-          <span class="nav-link">السلوك الرقمي ▾</span>
+          <button type="button" class="nav-link dropdown-trigger">
+            <span>السلوك الرقمي</span>
+            <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
           <ul class="dropdown-menu">
             <li><a href="article.html?id=ai-daily-life-saudi">الأخبار</a></li>
             <li><a href="article.html?id=ryoof-coverage">التغطية الإخبارية</a></li>
           </ul>
         </li>
-        <li class="nav-item"><a href="article.html?id=media-digital-awareness" class="nav-link">العلاقات والتواصل</a></li>
-        <li class="nav-item"><a href="article.html?id=riyadh-season-report" class="nav-link">تقرير موسم الرياض</a></li>
+
         <li class="nav-item">
-          <span class="nav-link">التحولات الرقمية ▾</span>
+          <a href="article.html?id=media-digital-awareness" class="nav-link">العلاقات والتواصل</a>
+        </li>
+
+        <li class="nav-item">
+          <a href="article.html?id=riyadh-season-report" class="nav-link">تقرير موسم الرياض</a>
+        </li>
+
+        <li class="nav-item">
+          <button type="button" class="nav-link dropdown-trigger">
+            <span>التحولات الرقمية</span>
+            <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
           <ul class="dropdown-menu">
             <li><a href="article.html?id=ai-smarter-humans-anxious">الأخبار</a></li>
             <li><a href="article.html?id=digital-transformations-report">التقرير</a></li>
           </ul>
         </li>
+
+        <li class="nav-item mobile-only-cta">
+          <a href="index.html#contact" class="btn btn-primary" style="width: 100%; margin-top: 8px;">اتصل بنا</a>
+        </li>
       </ul>
 
-      <button class="mobile-toggle" id="mobile-toggle">☰</button>
+      <div class="nav-actions">
+        <a href="index.html#contact" class="btn btn-primary nav-cta">اتصل بنا</a>
+        <button type="button" class="mobile-toggle" id="mobile-toggle" aria-label="القائمة">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
+      </div>
     </div>
   </nav>
 
   <main class="article-container article-page" id="article-detail"></main>
 
+  <!-- Unified Rich Footer -->
   <footer class="footer">
-    <div class="container footer-bottom">© 2026 مجلة خوارزم. جميع الحقوق محفوظة.</div>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <img src="images/logo.png" alt="شعار خوارزم" />
+            <span>مجلة خوارزم</span>
+          </div>
+          <p class="footer-desc">مجلة إعلامية متخصصة في استكشاف تأثير الذكاء الاصطناعي والخوارزميات على الأفراد والمجتمع، وتوثيق التحولات الرقمية بوعي وموضوعية.</p>
+          <div class="footer-socials">
+            <a href="https://x.com" target="_blank" rel="noopener" aria-label="X">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="index.html#contact" aria-label="البريد الإلكتروني">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            </a>
+            <a href="index.html" aria-label="الموقع الرئيسي">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+            </a>
+          </div>
+        </div>
+        <div>
+          <h4>أقسام المجلة</h4>
+          <ul>
+            <li><a href="article.html?id=sdaia-ai-bias">الذكاء الاصطناعي والمجتمع</a></li>
+            <li><a href="article.html?id=ai-daily-life-saudi">السلوك الرقمي</a></li>
+            <li><a href="article.html?id=media-digital-awareness">العلاقات والتواصل</a></li>
+            <li><a href="article.html?id=digital-transformations-report">التحولات الرقمية</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>التقارير والتغطيات</h4>
+          <ul>
+            <li><a href="article.html?id=riyadh-season-report">تقرير موسم الرياض</a></li>
+            <li><a href="article.html?id=ai-ethics-report">الذكاء الاصطناعي وسؤال الأخلاق</a></li>
+            <li><a href="article.html?id=jana-coverage">التغطية الإخبارية (جنا)</a></li>
+            <li><a href="article.html?id=ryoof-coverage">التغطية الإخبارية (ريوف)</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">© 2026 مجلة خوارزم. جميع الحقوق محفوظة.</div>
+    </div>
   </footer>
 
   <script src="js/data.js"></script>
