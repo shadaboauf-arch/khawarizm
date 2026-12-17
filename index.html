@@ -13,14 +13,17 @@
     <div class="container nav-content">
       <a href="index.html" class="logo">
         <img src="images/logo.png" alt="شعار خوارزم" />
+        <span class="logo-text">خوارزم</span>
       </a>
 
       <ul class="nav-links" id="nav-links">
-        <li class="nav-item"><a href="index.html" class="nav-link">رئيسي</a></li>
+        <li class="nav-item"><a href="index.html" class="nav-link active-link">رئيسي</a></li>
 
-        <!-- الباب الأول: الذكاء الاصطناعي والمجتمع -->
         <li class="nav-item">
-          <span class="nav-link">الذكاء الاصطناعي والمجتمع ▾</span>
+          <button type="button" class="nav-link dropdown-trigger">
+            <span>الذكاء الاصطناعي والمجتمع</span>
+            <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
           <ul class="dropdown-menu">
             <li><a href="article.html?id=sdaia-ai-bias">الأخبار</a></li>
             <li><a href="article.html?id=jana-coverage">التغطية الإخبارية</a></li>
@@ -28,45 +31,55 @@
           </ul>
         </li>
 
-        <!-- الباب الثاني: السلوك الرقمي -->
         <li class="nav-item">
-          <span class="nav-link">السلوك الرقمي ▾</span>
+          <button type="button" class="nav-link dropdown-trigger">
+            <span>السلوك الرقمي</span>
+            <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
           <ul class="dropdown-menu">
             <li><a href="article.html?id=ai-daily-life-saudi">الأخبار</a></li>
             <li><a href="article.html?id=ryoof-coverage">التغطية الإخبارية</a></li>
           </ul>
         </li>
 
-        <!-- الباب الثالث: العلاقات والتواصل -->
         <li class="nav-item">
           <a href="article.html?id=media-digital-awareness" class="nav-link">العلاقات والتواصل</a>
         </li>
 
-        <!-- الباب الرابع: تقرير موسم الرياض -->
         <li class="nav-item">
           <a href="article.html?id=riyadh-season-report" class="nav-link">تقرير موسم الرياض</a>
         </li>
 
-        <!-- الباب الخامس: التحولات الرقمية -->
         <li class="nav-item">
-          <span class="nav-link">التحولات الرقمية ▾</span>
+          <button type="button" class="nav-link dropdown-trigger">
+            <span>التحولات الرقمية</span>
+            <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
           <ul class="dropdown-menu">
             <li><a href="article.html?id=ai-smarter-humans-anxious">الأخبار</a></li>
             <li><a href="article.html?id=digital-transformations-report">التقرير</a></li>
           </ul>
         </li>
+
+        <li class="nav-item mobile-only-cta">
+          <a href="#contact" class="btn btn-primary" style="width: 100%; margin-top: 8px;">اتصل بنا</a>
+        </li>
       </ul>
 
-      <a href="#contact" class="btn btn-primary nav-cta">اتصل بنا</a>
-      <button class="mobile-toggle" id="mobile-toggle" aria-label="القائمة">☰</button>
+      <div class="nav-actions">
+        <a href="#contact" class="btn btn-primary nav-cta">اتصل بنا</a>
+        <button type="button" class="mobile-toggle" id="mobile-toggle" aria-label="القائمة">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
+      </div>
     </div>
   </nav>
 
-  <!-- Hero Section (Text Right, Image Left) -->
+  <!-- Hero Section -->
   <header class="hero">
     <div class="container split-grid">
       <div>
-        <span class="section-tag">مجلة خوارزم</span>
+        <span class="section-pill">مجلة خوارزم</span>
         <h1>وراء كل خوارزمية تفاعلية.</h1>
         <p>اكتشف كيف تسير البيانات الدقيقة على ما نشاهده ونشاركه ونتفاعل معه يوميًا. مجلة متخصصة في استكشاف تأثير الذكاء الاصطناعي على الأفراد والمجتمع.</p>
         <div class="btn-group">
@@ -80,7 +93,7 @@
     </div>
   </header>
 
-  <!-- Digital Behavior Section (Text Right, Image Left — matches video) -->
+  <!-- Digital Behavior Section -->
   <section id="digital-behavior" class="section">
     <div class="container split-grid">
       <div>
@@ -89,12 +102,22 @@
         <p class="section-desc">في عالم تتحكم به الخوارزميات، نوفر لك أدلة شاملة للتعامل مع المنصات الرقمية بوعي، وفهم تأثير التفاعلات على الصحة النفسية.</p>
         <div class="mini-cards">
           <div class="mini-card">
-            <h4>حماية الخصوصية</h4>
-            <p>فهم كيف تؤثر بياناتنا على حياتنا الرقمية.</p>
+            <div class="icon-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
+            <div>
+              <h4>حماية الخصوصية</h4>
+              <p>فهم كيف تؤثر بياناتنا على حياتنا الرقمية.</p>
+            </div>
           </div>
           <div class="mini-card">
-            <h4>التوازن الرقمي</h4>
-            <p>خطوات عملية للتحكم في استهلاك المحتوى اليومي.</p>
+            <div class="icon-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            </div>
+            <div>
+              <h4>التوازن الرقمي</h4>
+              <p>خطوات عملية للتحكم في استهلاك المحتوى اليومي.</p>
+            </div>
           </div>
         </div>
       </div>
@@ -104,16 +127,18 @@
     </div>
   </section>
 
-  <!-- Latest News Grid (4 columns on desktop) -->
-  <section id="news" class="section" style="background: #f8fafc;">
+  <!-- Latest News Grid -->
+  <section id="news" class="section section-muted">
     <div class="container">
-      <span class="section-tag">أبرز المواضيع</span>
-      <h2 class="section-title">أحدث الأخبار والتقارير</h2>
+      <div class="section-header-center">
+        <span class="section-tag">أبرز المواضيع</span>
+        <h2 class="section-title">أحدث الأخبار والتقارير</h2>
+      </div>
       <div class="articles-grid" id="articles-grid"></div>
     </div>
   </section>
 
-  <!-- AI and Society Section (Image Right, Text Left — matches video) -->
+  <!-- AI and Society Section -->
   <section id="ai-society" class="section section-sky">
     <div class="container split-grid">
       <div>
@@ -123,14 +148,24 @@
         <span class="section-tag">الذكاء الاصطناعي والمجتمع</span>
         <h2 class="section-title">تأثير متسارع في حياتنا اليومية.</h2>
         <p class="section-desc">يقدم هذا القسم أبحاثًا وتقارير معمقة حول كيفية دمج الذكاء الاصطناعي في نسيج المجتمع اليومي، وتأثيراته المستقبلية على سوق العمل والخدمات.</p>
-        <div class="mini-cards" style="margin-bottom: 20px;">
+        <div class="mini-cards" style="margin-bottom: 24px;">
           <div class="mini-card">
-            <h4>تحولات تقنية</h4>
-            <p>متابعة يومية للتطورات التي تعيد تشكيل حياتنا.</p>
+            <div class="icon-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/></svg>
+            </div>
+            <div>
+              <h4>تحولات تقنية</h4>
+              <p>متابعة يومية للتطورات التي تعيد تشكيل حياتنا.</p>
+            </div>
           </div>
           <div class="mini-card">
-            <h4>الأثر المجتمعي</h4>
-            <p>رصد تفاعل المجتمع مع التقنيات الحديثة.</p>
+            <div class="icon-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <div>
+              <h4>الأثر المجتمعي</h4>
+              <p>رصد تفاعل المجتمع مع التقنيات الحديثة.</p>
+            </div>
           </div>
         </div>
         <div class="btn-group">
@@ -140,7 +175,7 @@
     </div>
   </section>
 
-  <!-- Contact Section (Text Right, Form Left — matches video) -->
+  <!-- Contact Section -->
   <section id="contact" class="section">
     <div class="container split-grid">
       <div>
@@ -148,8 +183,14 @@
         <h2 class="section-title">تواصل معنا اليوم.</h2>
         <p class="section-desc">يسعدنا تواصلك معنا لتكون جزءًا من مبادراتنا ومجتمعنا المعرفي. اترك رسالتك وسيتواصل معك فريق التحرير قريبًا.</p>
         <div class="contact-badges">
-          <span class="contact-badge">⚡ رد فعال خلال يوم</span>
-          <span class="contact-badge">🤝 مجتمع داعم</span>
+          <span class="contact-badge">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            رد فعال خلال يوم
+          </span>
+          <span class="contact-badge">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            مجتمع داعم
+          </span>
         </div>
       </div>
       <div class="contact-form-box">
@@ -175,13 +216,27 @@
     </div>
   </section>
 
-  <!-- Footer -->
+  <!-- Unified Rich Footer -->
   <footer class="footer">
     <div class="container">
       <div class="footer-grid">
         <div>
-          <img src="images/logo.png" alt="شعار خوارزم" style="height: 55px; border-radius: 12px; margin-bottom: 12px;" />
-          <p>مجلة إعلامية متخصصة في استكشاف تأثير الذكاء الاصطناعي والخوارزميات على الأفراد والمجتمع.</p>
+          <div class="footer-brand">
+            <img src="images/logo.png" alt="شعار خوارزم" />
+            <span>مجلة خوارزم</span>
+          </div>
+          <p class="footer-desc">مجلة إعلامية متخصصة في استكشاف تأثير الذكاء الاصطناعي والخوارزميات على الأفراد والمجتمع، وتوثيق التحولات الرقمية بوعي وموضوعية.</p>
+          <div class="footer-socials">
+            <a href="https://x.com" target="_blank" rel="noopener" aria-label="X">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="#contact" aria-label="البريد الإلكتروني">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            </a>
+            <a href="index.html" aria-label="الموقع الرئيسي">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+            </a>
+          </div>
         </div>
         <div>
           <h4>أقسام المجلة</h4>
